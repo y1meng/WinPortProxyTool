@@ -1,0 +1,88 @@
+# ==========================================
+# 1. .NET 10 (C# / WebAPI) 过滤规则
+# ==========================================
+# 编译产物及临时文件
+[Bb]in/
+[Oo]bj/
+msvsmon.sqlite
+_ReSharper*/
+*.[Cc]sproj.user
+*.user
+*.userosscache
+*.sln.docstates
+.swc/
+
+# 依赖包及发布输出
+.nuget/
+*.nuget.props
+*.nuget.targets
+publish/
+/out/
+
+# 本地机密及配置文件
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+.microsoft.dotnet-tools.user.json
+
+# ==========================================
+# 2. Taro + React (Node.js / Frontend) 过滤规则
+# ==========================================
+# 依赖包
+node_modules/
+jspm_packages/
+web_modules/
+
+# Taro 编译生成目录 (根据你编译的平台不同，生成物都在 dist 内)
+dist/
+
+# 缓存文件及临时文件
+.eslintcache
+.stylelintcache
+.cache/
+.temp/
+.taro-cache/
+
+# 日志文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================================
+# 3. 小程序开发工具及特定平台过滤规则
+# ==========================================
+# 微信小程序开发工具产生的临时配置
+project.private.config.json
+project.config.json.user
+
+# 支付宝小程序/百度/字节等开发工具配置文件
+.tea/
+.mini-ide/
+.ant/
+
+# ==========================================
+# 4. 编辑器与系统专属文件 (IDEs & OS)
+# ==========================================
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Visual Studio (后端常用)
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# JetBrains Rider / WebStorm
+.idea/
+*.iws
+*.iml
+
+# 操作系统临时文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,177 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WinPortProxyTool.MainWindow"
+        Title="WinPortProxyTool" Width="820" Height="520"
+        MinWidth="820" MinHeight="520" CanResize="True" WindowStartupLocation="CenterScreen"
+        RequestedThemeVariant="Light" Background="#F3F3F3" Foreground="#202124"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13">
+    <Window.Styles>
+        <Style Selector="Button.tool, Button.primary, Button.group, Button.utility, :is(Button).icon">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#303236" />
+            <Setter Property="BorderBrush" Value="#DBDCDF" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#005FB8" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#005FB8" />
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#00539F" />
+            <Setter Property="BorderBrush" Value="#00539F" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.group, Button.utility, :is(Button).icon">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="Button.group">
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.utility">
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>  
+        <Style Selector=":is(Button).icon">
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.copy">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+        <Style Selector="Grid.endpoint:pointerover Button.copy, Grid.endpoint:focus-within Button.copy">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="IsHitTestVisible" Value="True" />
+        </Style>
+        <Style Selector="ToggleButton.icon:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.utility:pointerover /template/ ContentPresenter,
+                         Button.group:pointerover /template/ ContentPresenter,
+                         :is(Button).icon:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#0D000000" />
+        </Style>
+        <Style Selector="Border.ruleRow">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.ruleRow:pointerover">
+            <Setter Property="Background" Value="#F8F8F8" />
+        </Style>
+        <Style Selector="Border.ruleRow.off">
+            <Setter Property="Background" Value="#D9DBDE" />
+            <Setter Property="BorderBrush" Value="#6F747B" />
+            <Setter Property="BorderThickness" Value="5,0,0,0" />
+        </Style>
+        <Style Selector="Border.ruleRow.off:pointerover">
+            <Setter Property="Background" Value="#CFD2D6" />
+        </Style>
+        <Style Selector="SelectableTextBlock.address">
+            <Setter Property="Cursor" Value="Ibeam" />
+            <Setter Property="Foreground" Value="#202124" />
+            <Setter Property="SelectionBrush" Value="#D6E8FA" />
+            <Setter Property="SelectionForegroundBrush" Value="#202124" />
+        </Style>
+        <Style Selector="SelectableTextBlock.address:focus-visible">
+            <Setter Property="Background" Value="#ECF4FC" />
+        </Style>
+        <Style Selector="Border.ruleRow.off SelectableTextBlock.address">
+            <Setter Property="Foreground" Value="#53555A" />
+        </Style>
+        <Style Selector="Run.endpointSeparator">
+            <Setter Property="Foreground" Value="#646970" />
+        </Style>
+        <Style Selector="Run.endpointPort">
+            <Setter Property="Foreground" Value="#346B9C" />
+        </Style>
+        <Style Selector="Border.ruleRow.off Run.endpointPort">
+            <Setter Property="Foreground" Value="#526B80" />
+        </Style>
+        <Style Selector="TextBlock.ruleMeta">
+            <Setter Property="Foreground" Value="#575B62" />
+        </Style>
+        <Style Selector="Border.ruleRow.off TextBlock.ruleMeta">
+            <Setter Property="Foreground" Value="#65676C" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="34,*">
+        <Border Background="#FAFAFA" BorderBrush="#E4E5E7" BorderThickness="0,0,0,1" Padding="12,0">
+            <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <Button x:Name="LanguageButton" Classes="utility" />
+                <Button x:Name="HelpButton" Classes="utility">
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                            <MenuItem x:Name="RepairMenuItem" Click="ShowRepair" />
+                            <MenuItem x:Name="AboutMenuItem" Click="ShowAbout" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Margin="16,12,16,16" Background="White" BorderBrush="#E1E2E4" BorderThickness="1"
+                CornerRadius="8" ClipToBounds="True">
+            <Grid RowDefinitions="52,Auto,34,*">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="14,0">
+                    <TextBox x:Name="SearchBox" Width="340" Height="32" MinHeight="0"
+                             HorizontalAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center"
+                             Background="#FAFAFA" BorderBrush="#DBDCDF" CornerRadius="6">
+                        <TextBox.InnerLeftContent>
+                            <Path Data="M 6,1 A 5,5 0 1 0 6,11 A 5,5 0 1 0 6,1 M 10,10 L 14,14"
+                                  Stroke="#61656D" StrokeThickness="1.3" Margin="10,0,3,0" VerticalAlignment="Center" />
+                        </TextBox.InnerLeftContent>
+                    </TextBox>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button x:Name="RefreshRulesButton" Classes="tool" Click="RefreshRules" />
+                        <Button x:Name="NewGroupButton" Classes="tool" Click="NewGroup" IsEnabled="False" />
+                        <Button x:Name="NewRuleButton" Classes="primary" Click="NewRule" IsEnabled="False" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Grid.Row="1">
+                    <TextBlock x:Name="RulesStatusLabel" IsVisible="False" Margin="14,0,14,8" TextWrapping="Wrap"
+                               Foreground="#575B62" FontSize="12" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock x:Name="StorageStatusLabel" IsVisible="False" Margin="14,0,14,8" TextWrapping="Wrap"
+                               Foreground="#575B62" FontSize="12" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock x:Name="SearchResultLabel" IsVisible="False" Margin="14,0,14,8"
+                               Foreground="#575B62" FontSize="12" AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+                <Border Grid.Row="2" Background="#F6F6F6" BorderBrush="#E4E5E7" BorderThickness="0,1">
+                    <!-- Match the rows' width when the scrollbar takes up space. -->
+                    <Border HorizontalAlignment="Left" Width="{Binding #TableRows.Bounds.Width}" Padding="14,0">
+                        <Grid x:Name="TableHeader" />
+                    </Border>
+                </Border>
+                <ScrollViewer Grid.Row="3" HorizontalContentAlignment="Stretch"
+                              HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="TableRows" />
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <Border x:Name="ClipboardNotice" Grid.Row="1" IsVisible="False" IsHitTestVisible="False"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,28,28"
+                Background="#2C2E32" CornerRadius="6" Padding="12,8">
+            <TextBlock x:Name="ClipboardNoticeText" Foreground="White" FontSize="12" AutomationProperties.LiveSetting="Polite" />
+        </Border>
+    </Grid>
+</Window>
