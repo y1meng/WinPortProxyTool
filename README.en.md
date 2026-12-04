@@ -1,23 +1,7 @@
-
-[English](README.en.md) | [简体中文](README.md)
-
+[简体中文](README.md) | [English](README.en.md)
 # WinPortProxyTool
 
-**A Lightweight GUI Manager for Windows PortProxy**
-
-A lightweight and easy-to-use Windows port forwarding manager built on native Windows PortProxy. No additional runtime, database, or background service required.
-
----
-
-## Introduction
-
-WinPortProxyTool is a graphical management tool for Windows port forwarding, built on native Windows PortProxy functionality.
-
-Manage Windows port forwarding rules through an intuitive graphical interface without installing additional runtimes, setting up a database, or deploying a separate background service.
-
-Designed with developers in mind, especially those working with WSL, Docker, virtual machines, and other development environments.
-
-## Screenshots
+WinPortProxyTool is a graphical port forwarding management tool built on Windows' native PortProxy functionality.
 
 <p align="center">
   <img src="docs/images/screenshot-en.png" alt="WinPortProxyTool Screenshot" width="900">
@@ -25,20 +9,18 @@ Designed with developers in mind, especially those working with WSL, Docker, vir
 
 ## Features
 
-### Lightweight & Standalone
+### Lightweight by Design
 
-- **Single-file Deployment** — Distributed as a single executable, with no complicated installation required.
-- **No Runtime Dependencies** — Built with Native AOT. No additional .NET Runtime installation required.
-- **No Extra Database** — No external database files or database setup required.
-- **No Background Service** — Built on native Windows PortProxy functionality. No additional always-running management service is required.
+- **Single-File Distribution** — Published using AOT (Ahead-of-Time) compilation as a standalone executable. No installation or runtime dependencies required.
+- **No Additional Background Services** — Built on Windows' native PortProxy functionality. No additional background services are required to maintain port forwarding tunnels.
 
-### Flexible Rule Management
+### Rule Management
 
-- **Rule Grouping** — Organize forwarding rules into custom groups.
-- **Custom Colors** — Assign different colors to groups for easy visual identification.
-- **Notes** — Add notes to individual forwarding rules to document their purposes and other relevant information.
-- **Temporary Disabling** — Temporarily disable forwarding rules without deleting their configurations.
-- **Network Adapter Discovery** — Quickly retrieve local IP addresses from active network adapters, including WSL, Docker, and virtual machine adapters, making development environment configuration easier.
+- **Rule Groups** — Organize large numbers of forwarding rules into custom groups.
+- **Custom Colors** — Assign custom colors to different groups for easy visual identification.
+- **Notes** — Add notes to forwarding rules to document their purpose and related information.
+- **Temporarily Disable Rules** — Temporarily disable forwarding configurations without deleting them.
+- **Quick Network Adapter IP Detection** — Quickly retrieve IP addresses from active local network adapters, including virtual adapters used by WSL and virtual machines, making it easier to configure port forwarding in development environments.
 
 ### Multilingual Support
 
@@ -48,31 +30,34 @@ Designed with developers in mind, especially those working with WSL, Docker, vir
 
 ## Download
 
-Download the latest version from [GitHub Releases](../../releases).
+Visit [GitHub Releases](../../releases) to download the latest version.
 
-Choose between the standard build and the UPX-compressed build.
+Choose between the standard version and the UPX-compressed version according to your needs.
 
-## Contributing Translations
+## Adding a New Language
 
-Adding a new language is straightforward and requires no C# code changes.
+The project supports adding new languages through JSON files without modifying any C# code.
 
-1. Copy [`en.json`](src/WinPortProxyTool/Localization/en.json) to a new UTF-8 JSON file in `src/WinPortProxyTool/Localization/`. Use a language tag for the filename, for example `fr.json` or `pt-BR.json`.
-2. Set `name` to the language's native name (e.g. `Français`). Translate the values under `strings` while keeping the keys unchanged. Missing keys fall back to English, so partial translations are welcome. Do not leave untranslated values empty; omit those keys instead.
-3. Preserve every numbered placeholder (`{0}`, `{1}`, etc.) from the corresponding English template. You may reorder or repeat them. Count messages use `{0}` for the count. Provide the base key as the general form and optionally a `.One` key for exactly 1. If only the base key is provided, it also handles 1. Languages requiring additional plural forms are not yet supported by this count rule.
-4. Run `dotnet build src/WinPortProxyTool.slnx` and launch the application. Language files are validated when the main window is initialized. Duplicate or unknown keys, empty values, and invalid or mismatched placeholders are reported as errors. Switch languages from the language menu and check the main window, search counts (1 and multiple), and dialogs for missing or clipped text.
+1. Copy [`en.json`](src/WinPortProxyTool/Localization/en.json) and create a new UTF-8 JSON file in the `src/WinPortProxyTool/Localization/` directory. Use a language tag as the filename, such as `fr.json` or `pt-BR.json`.
 
-All locale JSON files are automatically embedded during the build. No C# or project configuration changes are required, and no external language files need to be distributed.
+2. Set `name` to the language's native name (e.g., `Français`). Translate the text values under `strings` while keeping all keys unchanged. Missing keys automatically fall back to English, so incomplete translations are welcome. Do not leave untranslated text empty; simply omit the corresponding keys instead.
 
-Adding a new language to an existing release requires rebuilding the executable.
+3. Preserve all numbered placeholders from the English template (e.g., `{0}`, `{1}`). You may change their order or reuse them as needed. Messages involving quantities use `{0}` as the quantity placeholder. The base key handles the general case, while an optional `.One` key can be provided for quantities exactly equal to 1. If only the base key is provided, it will also handle quantities of 1. Currently, the quantity formatting system does not support additional plural forms required by some other languages.
+
+4. Run `dotnet build src/WinPortProxyTool.slnx` and launch the application. During main window initialization, the application validates localization files. Duplicate or unknown keys, empty text values, and invalid or mismatched placeholders will be reported as errors. Switch languages through the language menu and check the main window, search result counts (both singular and plural), and various dialogs to ensure there are no missing or incomplete translations.
+
+All language JSON files are automatically embedded into the application during the build process. No C# code or project configuration changes are required, and no additional language files need to be distributed.
 
 ## Contributing
 
-Contributions, bug reports, feature requests, and translations are welcome!
+Bug reports, feature suggestions, code improvements, and language translations are all welcome!
 
-Feel free to open an [Issue](../../issues) or submit a Pull Request.
+You can report issues through [Issues](../../issues) or contribute to the project by submitting a Pull Request.
 
 ---
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of this project, provided that the original copyright notice and license notice are retained.
