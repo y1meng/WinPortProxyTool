@@ -37,8 +37,6 @@ WinPortProxyTool 是一款基于 Windows 原生 PortProxy 的图形化端口转�
 
 ## 添加新语言
 
-项目支持通过 JSON 文件扩展语言，无需修改 C# 代码。
-
 1. 复制 [`en.json`](src/WinPortProxyTool/Localization/en.json)，在 `src/WinPortProxyTool/Localization/` 目录下创建一个新的 UTF-8 JSON 文件。文件名使用语言标签，例如 `fr.json` 或 `pt-BR.json`。
 2. 将 `name` 设置为该语言使用者所使用的本地语言名称（例如 `Français`）。翻译 `strings` 下的文本值，保持所有 Key 不变。缺失的 Key 会自动回退到英文，因此欢迎提交不完整的翻译。不要将未翻译的文本留空，直接省略对应的 Key 即可。
 3. 保留英文模板中所有编号占位符（例如 `{0}`、`{1}`）。允许调整占位符顺序或重复使用。数量相关的消息使用 `{0}` 表示数量。普通形式使用基础 Key，可选提供 `.One` Key 表示数量恰好为 1。如果只提供基础 Key，它也会处理数量为 1 的情况。目前数量规则尚不支持其他语言所需的额外复数形式。

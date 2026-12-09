@@ -36,8 +36,6 @@ Choose between the standard version and the UPX-compressed version according to 
 
 ## Adding a New Language
 
-The project supports adding new languages through JSON files without modifying any C# code.
-
 1. Copy [`en.json`](src/WinPortProxyTool/Localization/en.json) and create a new UTF-8 JSON file in the `src/WinPortProxyTool/Localization/` directory. Use a language tag as the filename, such as `fr.json` or `pt-BR.json`.
 
 2. Set `name` to the language's native name (e.g., `Français`). Translate the text values under `strings` while keeping all keys unchanged. Missing keys automatically fall back to English, so incomplete translations are welcome. Do not leave untranslated text empty; simply omit the corresponding keys instead.
